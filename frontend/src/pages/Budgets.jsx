@@ -86,7 +86,7 @@ function Budgets() {
       setMessage("Budget saved successfully!");
       setCategoryId("");
       setMonthlyLimit("");
-https://fintrack-backend-95ei.onrender.com/
+
       // Refresh budget cards
       const updatedResponse = await fetch(
         `https://fintrack-backend-95ei.onrender.com/api/budgets?month=${month}&year=${year}`,
