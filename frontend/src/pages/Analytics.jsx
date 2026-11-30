@@ -37,8 +37,8 @@ function Analytics() {
 
     const url =
       mode === "year"
-        ? `http://localhost:3000/api/dashboard/summary?year=${year}`
-        : `http://localhost:3000/api/dashboard/summary?month=${month}&year=${year}`;
+        ? `https://fintrack-backend-95ei.onrender.com/api/dashboard/summary?year=${year}`
+        : `https://fintrack-backend-95ei.onrender.com/api/dashboard/summary?month=${month}&year=${year}`;
 
     fetch(url)
       .then((response) => {

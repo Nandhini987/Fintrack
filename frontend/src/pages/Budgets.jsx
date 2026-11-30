@@ -19,7 +19,7 @@ function Budgets() {
 
       try {
         const response = await fetch(
-          `http://localhost:3000/api/budgets?month=${month}&year=${year}`,
+          `https://fintrack-backend-95ei.onrender.com/api/budgets?month=${month}&year=${year}`,
         );
 
         if (!response.ok) {
@@ -40,7 +40,9 @@ function Budgets() {
 
   // Fetch expense categories
   useEffect(() => {
-    fetch("http://localhost:3000/api/categories?type=expense")
+    fetch(
+      "https://fintrack-backend-95ei.onrender.com/api/categories?type=expense",
+    )
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch categories");
@@ -57,18 +59,21 @@ function Budgets() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:3000/api/budgets", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://fintrack-backend-95ei.onrender.com/api/budgets",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            category_id: categoryId,
+            monthly_limit: monthlyLimit,
+            month,
+            year,
+          }),
         },
-        body: JSON.stringify({
-          category_id: categoryId,
-          monthly_limit: monthlyLimit,
-          month,
-          year,
-        }),
-      });
+      );
 
       const data = await response.json();
 
@@ -81,10 +86,10 @@ function Budgets() {
       setMessage("Budget saved successfully!");
       setCategoryId("");
       setMonthlyLimit("");
-
+https://fintrack-backend-95ei.onrender.com/
       // Refresh budget cards
       const updatedResponse = await fetch(
-        `http://localhost:3000/api/budgets?month=${month}&year=${year}`,
+        `https://fintrack-backend-95ei.onrender.com/api/budgets?month=${month}&year=${year}`,
       );
 
       if (!updatedResponse.ok) {

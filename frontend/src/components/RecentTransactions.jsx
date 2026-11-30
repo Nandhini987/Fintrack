@@ -4,7 +4,7 @@ function RecentTransactions() {
   const [transactions, setTransactions] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/transactions")
+    fetch("https://fintrack-backend-95ei.onrender.com/api/transactions")
       .then((response) => response.json())
       .then((data) => {
         setTransactions(data.slice(0, 5));

@@ -4,7 +4,7 @@ function SummaryCards() {
   const [summary, setSummary] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/dashboard/summary")
+    fetch("https://fintrack-backend-95ei.onrender.com/api/dashboard/summary")
       .then((response) => response.json())
       .then((data) => {
         setSummary(data);

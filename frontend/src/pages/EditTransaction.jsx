@@ -17,8 +17,8 @@ function EditTransaction() {
     async function loadTransaction() {
       try {
         const [transactionResponse, categoryResponse] = await Promise.all([
-          fetch("http://localhost:3000/api/transactions"),
-          fetch("http://localhost:3000/api/categories"),
+          fetch("https://fintrack-backend-95ei.onrender.com/api/transactions"),
+          fetch("https://fintrack-backend-95ei.onrender.com/api/categories"),
         ]);
 
         if (!transactionResponse.ok || !categoryResponse.ok) {
@@ -57,7 +57,7 @@ function EditTransaction() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/transactions/${id}`,
+        `https://fintrack-backend-95ei.onrender.com/api/transactions/${id}`,
         {
           method: "PUT",
           headers: {

@@ -15,7 +15,9 @@ function MonthlyOverview() {
   const [year, setYear] = useState(2026);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/api/dashboard/summary?year=${year}`)
+    fetch(
+      `https://fintrack-backend-95ei.onrender.com/api/dashboard/summary?year=${year}`,
+    )
       .then((response) => {
         if (!response.ok) throw new Error("Failed to fetch overview");
         return response.json();

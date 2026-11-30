@@ -20,14 +20,18 @@ function Transactions() {
 
   useEffect(() => {
     Promise.all([
-      fetch("http://localhost:3000/api/transactions").then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch transactions");
-        return res.json();
-      }),
-      fetch("http://localhost:3000/api/categories").then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch categories");
-        return res.json();
-      }),
+      fetch("https://fintrack-backend-95ei.onrender.com/api/transactions").then(
+        (res) => {
+          if (!res.ok) throw new Error("Failed to fetch transactions");
+          return res.json();
+        },
+      ),
+      fetch("https://fintrack-backend-95ei.onrender.com/api/categories").then(
+        (res) => {
+          if (!res.ok) throw new Error("Failed to fetch categories");
+          return res.json();
+        },
+      ),
     ])
       .then(([transactionData, categoryData]) => {
         setTransactions(transactionData);
@@ -108,7 +112,7 @@ function Transactions() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/transactions/${id}`,
+        `https://fintrack-backend-95ei.onrender.com/api/transactions/${id}`,
         { method: "DELETE" },
       );
 

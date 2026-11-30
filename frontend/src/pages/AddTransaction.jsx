@@ -10,7 +10,7 @@ function AddTransaction() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/categories")
+    fetch("https://fintrack-backend-95ei.onrender.com//api/categories")
       .then((response) => response.json())
       .then((data) => setCategories(data))
       .catch(() => setError("Could not load categories"));
@@ -22,18 +22,21 @@ function AddTransaction() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:3000/api/transactions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://fintrack-backend-95ei.onrender.com/api/transactions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            amount,
+            category_id: categoryId,
+            description,
+            transaction_date: transactionDate,
+          }),
         },
-        body: JSON.stringify({
-          amount,
-          category_id: categoryId,
-          description,
-          transaction_date: transactionDate,
-        }),
-      });
+      );
 
       const data = await response.json();
 
