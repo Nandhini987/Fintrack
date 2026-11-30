@@ -11,4 +11,5 @@ const pool = mysql.createPool({
   ssl:
     process.env.TIDB_ENABLE_SSL === "true" ? { minVersion: "TLSv1.2" } : null,
 });
+
 module.exports = pool;
