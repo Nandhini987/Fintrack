@@ -1,12 +1,22 @@
 function Header() {
+  const currentDate = new Date();
+
+  const monthYear = currentDate.toLocaleDateString("en-IN", {
+    month: "long",
+    year: "numeric",
+  });
+
   return (
     <header className="dashboard-header">
-      <div>
-        <h1>Dashboard</h1>
-        <p>Welcome back! Here's your financial overview.</p>
+      <div className="header-welcome">
+        <h1>Good to see you!</h1>
+        <p>Here's an overview of your finances.</p>
       </div>
 
-      <div className="current-month">November 2026</div>
+      <div className="current-month">
+        <span>📅</span>
+        {monthYear}
+      </div>
     </header>
   );
 }
