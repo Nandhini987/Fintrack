@@ -2,6 +2,19 @@
 
 FinTrack is a full-stack personal finance application for tracking income and expenses, managing monthly budgets, and understanding spending patterns through dashboards and charts. All amounts are in INR (₹).
 
+## 🚀 Live Demo
+
+**Live Application:** [FinTrack](https://fintrack-727k.onrender.com/)
+
+**Backend API:** [FinTrack API](https://fintrack-backend-95ei.onrender.com)
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React, Vite, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MySQL (TiDB Cloud)
+- **Deployment:** Render
+
 ## Screenshots
 
 |               Dashboard               |              Dashboard – Monthly Overview              |
